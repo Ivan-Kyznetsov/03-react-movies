@@ -5,7 +5,7 @@ type SearchBarProps = {
   onSubmit: (query: string) => void;
 };
 
-export function SearchBar(props: SearchBarProps) {
+export function SearchBar({ onSubmit }: SearchBarProps) {
   function handleFormSubmit(formData: FormData) {
     const query = formData.get("query");
     if (typeof query !== "string") {
@@ -16,7 +16,7 @@ export function SearchBar(props: SearchBarProps) {
       toast.error("Please enter your search query.");
       return;
     }
-    props.onSubmit(trimmedQuery);
+    onSubmit(trimmedQuery);
   }
   return (
     <header className={styles.header}>
